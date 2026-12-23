@@ -1,0 +1,77 @@
+"use client";
+import { useEffect, useState } from "react";
+import { motion } from "motion/react";
+import { Button } from "./Button";
+import { Field, Select } from "./Field";
+import { api } from "@/lib/client";
+import { REQUESTER_CATEGORIES } from "@/lib/constants";
+import { useToast } from "@/components/motion/Providers";
+import { TLink } from "@/components/motion/TLink";
+
+const Shell = ({ title, sub, children }: { title: string; sub: string; children: React.ReactNode }) => (
+  <motion.div initial={{ opacity: 0, y: 30, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ type: "spring", stiffness: 160, damping: 20 }} className="card mx-auto w-full max-w-md p-7 sm:p-9">
+    <h2 className="font-display text-3xl font-extrabold">{title}</h2><p className="mt-1.5 text-sm text-ink-2">{sub}</p><div className="mt-6">{children}</div>
+  </motion.div>
+);
+const hardNav = (to: string) => { window.location.href = to; };
+
+export function LoginForm({ next }: { next?: string }) {
+  const toast = useToast();
+  const [email, setEmail] = useState(""); const [password, setPassword] = useState(""); const [busy, setBusy] = useState(false); const [err, setErr] = useState("");
+  return (
+    <Shell title="Welcome back" sub="Sign in to track enquiries, save resources and join discussions.">
+      <form className="flex flex-col gap-4" onSubmit={async (e) => { e.preventDefault(); setBusy(true); setErr(""); try { const r = await api<{ staff: boolean }>("/api/auth/login", { body: { email, password } }); hardNav(next && next.startsWith("/") ? next : r.staff ? "/admin" : "/account"); } catch (x) { setErr((x as Error).message); toast((x as Error).message, "error"); } setBusy(false); }}>
+        <Field label="Email" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+        <Field label="Password" type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} error={err || undefined} />
+        <Button loading={busy} size="lg">Sign in</Button>
+      </form>
+      <div className="mt-5 flex justify-between text-sm"><TLink href="/forgot-password" className="font-semibold text-primary">Forgot password?</TLink><TLink href="/register" className="font-semibold text-primary">Create account</TLink></div>
+    </Shell>
+  );
+}
+
+export function RegisterForm() {
+  const toast = useToast();
+  const [f, setF] = useState({ name: "", email: "", password: "", designation: "Pharmacist", institution: "" }); const [busy, setBusy] = useState(false);
+  const strength = Math.min(4, [/.{10,}/, /[A-Z]/, /\d/, /[^A-Za-z0-9]/].filter((r) => r.test(f.password)).length);
+  return (
+    <Shell title="Create your account" sub="Free. Lets you track enquiries and take part in the community.">
+      <form className="flex flex-col gap-4" onSubmit={async (e) => { e.preventDefault(); setBusy(true); try { await api("/api/auth/register", { body: f }); hardNav("/account"); } catch (x) { toast((x as Error).message, "error"); } setBusy(false); }}>
+        <Field label="Full name" required value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
+        <Field label="Email" type="email" required value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} />
+        <div><Field label="Password" type="password" required minLength={10} autoComplete="new-password" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} hint="At least 10 characters." />
+          <div className="mt-2 flex gap-1" aria-hidden>{[0, 1, 2, 3].map((i) => <motion.span key={i} className="h-1.5 flex-1 rounded-full" animate={{ backgroundColor: i < strength ? (strength < 3 ? "var(--warn)" : "var(--ok)") : "var(--surface-2)" }} />)}</div></div>
+        <Select label="I am a" value={f.designation} onChange={(e) => setF({ ...f, designation: e.target.value })} options={REQUESTER_CATEGORIES} />
+        <Field label="Institution (optional)" value={f.institution} onChange={(e) => setF({ ...f, institution: e.target.value })} />
+        <p className="text-xs text-ink-3">Choosing a professional role does not give you a verified badge. Verification is a separate manual check.</p>
+        <Button loading={busy} size="lg">Create account</Button>
+      </form>
+      <p className="mt-5 text-sm">Already registered? <TLink href="/login" className="font-semibold text-primary">Sign in</TLink></p>
+    </Shell>
+  );
+}
+
+export function ForgotForm() {
+  const [email, setEmail] = useState(""); const [done, setDone] = useState(false); const [busy, setBusy] = useState(false);
+  return (
+    <Shell title="Reset password" sub="We will email you a secure link if the account exists.">
+      {done ? <p className="rounded-xl bg-[var(--ok-tint)] p-4 text-sm font-semibold text-ok">If that email exists, a reset link has been sent. Check your inbox.</p> :
+        <form className="flex flex-col gap-4" onSubmit={async (e) => { e.preventDefault(); setBusy(true); try { await api("/api/auth/forgot-password", { body: { email } }); setDone(true); } catch {} setBusy(false); }}><Field label="Email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} /><Button loading={busy}>Send reset link</Button></form>}
+    </Shell>
+  );
+}
+
+export function ResetForm({ token }: { token: string }) {
+  const toast = useToast(); const [p, setP] = useState(""); const [busy, setBusy] = useState(false);
+  return (
+    <Shell title="Choose a new password" sub="Use at least 10 characters.">
+      <form className="flex flex-col gap-4" onSubmit={async (e) => { e.preventDefault(); setBusy(true); try { await api("/api/auth/reset-password", { body: { token, password: p } }); toast("Password updated. Please sign in."); hardNav("/login"); } catch (x) { toast((x as Error).message, "error"); } setBusy(false); }}><Field label="New password" type="password" required minLength={10} value={p} onChange={(e) => setP(e.target.value)} /><Button loading={busy}>Update password</Button></form>
+    </Shell>
+  );
+}
+
+export function VerifyEmail({ token }: { token: string }) {
+  const [state, setState] = useState<"busy" | "ok" | "bad">("busy");
+  useEffect(() => { api("/api/auth/verify-email", { body: { token } }).then(() => setState("ok")).catch(() => setState("bad")); }, [token]);
+  return <Shell title={state === "ok" ? "Email verified" : state === "bad" ? "Link not valid" : "Verifying…"} sub={state === "ok" ? "Thank you. Your email address is confirmed." : state === "bad" ? "This verification link is invalid or has already been used." : "One moment."}><Button href="/account">Go to my account</Button></Shell>;
+}
