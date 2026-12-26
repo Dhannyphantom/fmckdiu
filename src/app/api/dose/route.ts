@@ -19,7 +19,7 @@ export const POST = route({ limit: { key: "dose", max: 30, windowMs: 600_000 } }
   const d = await body(req, schema);
   const day = today().day;
   if (d.text) {
-    if (!user) return ok({ error: "Sign in to comment" }, 401);
+    if (!user) return ok({ error: "Sign in to join the discussion" }, 401);
     await db.insert("doseComments", { day, userId: user.id, name: user.name, text: clean(d.text) });
   }
   if (d.emoji) {
