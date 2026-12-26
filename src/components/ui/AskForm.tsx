@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { AlertTriangle, ArrowLeft, ArrowRight, Check, Plus, X } from "lucide-react";
+import { RxForm } from "./RxForm";
 import { Button } from "./Button";
 import { Field, Area, Select } from "./Field";
 import { api } from "@/lib/client";
@@ -85,7 +86,7 @@ export function AskForm({ defaults, escalation, guidance, signedIn, allowGuest }
       <div className="mb-6 h-1.5 overflow-hidden rounded-full bg-surface-2"><motion.div className="h-full rounded-full bg-gradient-to-r from-primary to-teal" animate={{ width: `${progress}%` }} transition={{ type: "spring", stiffness: 120, damping: 20 }} /></div>
       <div className="mb-5 flex gap-3 rounded-2xl border border-[var(--bad)]/30 bg-[var(--bad-tint)] p-4 text-[13px] text-bad"><AlertTriangle size={18} className="mt-0.5 shrink-0" /><p><b>Not an emergency channel.</b> {escalation}</p></div>
 
-      <div className="card relative overflow-hidden p-6 sm:p-8">
+      <RxForm title={STEPS[step]}><div className="relative">
         <AnimatePresence mode="wait" custom={dir} initial={false}>
           <motion.div key={step} custom={dir} variants={{ e: (d: number) => ({ opacity: 0, x: d * 50 }), c: { opacity: 1, x: 0 }, x: (d: number) => ({ opacity: 0, x: d * -50 }) }} initial="e" animate="c" exit="x" transition={{ duration: 0.3 }}>
             <h2 className="font-display text-2xl font-extrabold">{STEPS[step]}</h2>
@@ -143,7 +144,7 @@ export function AskForm({ defaults, escalation, guidance, signedIn, allowGuest }
           <Button variant="ghost" onClick={back} disabled={step === 0}><ArrowLeft size={15} />Back</Button>
           {step < 6 ? <Button onClick={next}>Continue<ArrowRight size={15} /></Button> : <Button onClick={submit} loading={busy} variant="teal">Submit enquiry</Button>}
         </div>
-      </div>
+      </div></RxForm>
       <button onClick={() => go("/track-request")} className="mt-4 block text-sm font-semibold text-primary underline">Already submitted? Track an enquiry</button>
     </div>
   );

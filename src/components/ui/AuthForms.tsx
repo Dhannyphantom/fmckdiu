@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { RxForm } from "./RxForm";
 import { createContext, useContext } from "react";
 import { motion } from "motion/react";
 import { PharmaScene, Icon } from "@/components/motion/Pharma";
@@ -14,7 +15,7 @@ import { TLink } from "@/components/motion/TLink";
 export const BareAuth = createContext(false);
 const Shell = ({ title, sub, children }: { title: string; sub: string; children: React.ReactNode }) => {
   const bare = useContext(BareAuth);
-  const head = <><h1 className="font-display text-3xl font-extrabold">{title}</h1><p className="mt-1.5 text-sm text-ink-2">{sub}</p><div className="mt-6">{children}</div></>;
+  const head = <><h1 className="font-display text-3xl font-extrabold">{title}</h1><p className="mt-1.5 text-sm text-ink-2">{sub}</p><div className="mt-6"><RxForm title="Your health pass">{children}</RxForm></div></>;
   if (bare) return <div>{head}</div>;
   return (
   <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} className="mx-auto grid w-full max-w-5xl overflow-hidden rounded-[32px] border bg-surface md:grid-cols-2">

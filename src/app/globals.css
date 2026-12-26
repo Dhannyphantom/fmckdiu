@@ -182,3 +182,14 @@ button:not(:disabled):active { scale: 0.97; }
 @media (prefers-reduced-motion: reduce) { .drift, .spin, .fall, .pulse-line { animation: none; } }
 .shine { transition: left .8s var(--ease-out); }
 .group:hover .shine { left: 130%; }
+
+/* pharmaceutical form controls */
+.input { border-width: 2px; border-radius: 999px; padding-inline: 1.15rem; min-height: 50px; }
+textarea.input { border-radius: 20px; line-height: 28px; background-image: repeating-linear-gradient(transparent 0 27px, var(--line) 27px 28px); background-attachment: local; background-position: 0 0.65rem; }
+.input:focus { translate: 0 -2px; box-shadow: 0 6px 0 -1px color-mix(in srgb, var(--primary-text) 22%, transparent); }
+.label::before { content: ""; display: inline-block; width: 0; height: 9px; border-radius: 9px; background: linear-gradient(90deg, #f5b931 50%, var(--primary-text) 50%); vertical-align: middle; transition: width .35s var(--ease-out), margin .35s; }
+:focus-within > .label::before { width: 22px; margin-right: 8px; }
+input[type="checkbox"] { appearance: none; flex-shrink: 0; width: 40px; height: 22px; border-radius: 99px; border: 2px solid var(--line); cursor: pointer; background: radial-gradient(circle 7px at 9px 50%, var(--ink-3) 98%, transparent) var(--surface-2); transition: background-color .25s; }
+input[type="checkbox"]:checked { border-color: var(--primary); background: radial-gradient(circle 7px at 27px 50%, #fff 98%, transparent) var(--primary); }
+.perforation { height: 14px; margin-top: -7px; background: radial-gradient(circle, var(--surface) 6px, transparent 6.5px) 0 0 / 22px 14px repeat-x; }
+.pills { background-image: repeating-linear-gradient(115deg, transparent 0 10px, rgb(255 255 255 / .45) 10px 16px); }
