@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { createContext, useContext } from "react";
 import { motion } from "motion/react";
 import { PharmaScene, Icon } from "@/components/motion/Pharma";
 import { Flame, MessagesSquare, FileSearch } from "lucide-react";
@@ -10,7 +11,12 @@ import { REQUESTER_CATEGORIES } from "@/lib/constants";
 import { useToast } from "@/components/motion/Providers";
 import { TLink } from "@/components/motion/TLink";
 
-const Shell = ({ title, sub, children }: { title: string; sub: string; children: React.ReactNode }) => (
+export const BareAuth = createContext(false);
+const Shell = ({ title, sub, children }: { title: string; sub: string; children: React.ReactNode }) => {
+  const bare = useContext(BareAuth);
+  const head = <><h1 className="font-display text-3xl font-extrabold">{title}</h1><p className="mt-1.5 text-sm text-ink-2">{sub}</p><div className="mt-6">{children}</div></>;
+  if (bare) return <div>{head}</div>;
+  return (
   <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} className="mx-auto grid w-full max-w-5xl overflow-hidden rounded-[32px] border bg-surface md:grid-cols-2">
     <div className="relative flex flex-col justify-between gap-8 overflow-hidden bg-[#04201a] p-7 text-white md:p-10">
       <img src="/fmck-logo.png" alt="FMC Keffi" className="relative h-20 w-20 rounded-full bg-white p-1" />
@@ -23,7 +29,8 @@ const Shell = ({ title, sub, children }: { title: string; sub: string; children:
     </div>
     <div className="relative self-center overflow-hidden p-7 md:p-10"><span aria-hidden className="drift pointer-events-none absolute -right-4 -top-2 text-primary opacity-20"><Icon k="blister" size={120} /></span><span aria-hidden className="drift pointer-events-none absolute -bottom-3 right-6 text-primary opacity-20" style={{ animationDuration: "9s" }}><Icon k="capsule" size={90} /></span><h1 className="font-display text-3xl font-extrabold">{title}</h1><p className="mt-1.5 text-sm text-ink-2">{sub}</p><div className="mt-6">{children}</div></div>
   </motion.div>
-);
+  );
+}
 const hardNav = (to: string) => { window.location.href = to; };
 
 export function LoginForm({ next }: { next?: string }) {

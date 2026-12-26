@@ -180,3 +180,5 @@ button:not(:disabled):active { scale: 0.97; }
 .pulse-line { stroke-dasharray: 30 70; animation: pulse-line 2.6s linear infinite; }
 @keyframes pulse-line { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .drift, .spin, .fall, .pulse-line { animation: none; } }
+.shine { transition: left .8s var(--ease-out); }
+.group:hover .shine { left: 130%; }
