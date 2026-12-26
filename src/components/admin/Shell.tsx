@@ -16,7 +16,7 @@ const GROUPS: { g: string; icon: React.ElementType; items: Item[] }[] = [
     { l: "Assigned to me", h: "/admin/enquiries?view=mine", p: "enquiry:view" }, { l: "Awaiting requester", h: "/admin/enquiries?view=awaiting", p: "enquiry:view" }, { l: "Under review", h: "/admin/enquiries?view=review", p: "enquiry:view" }, { l: "Responded / closed", h: "/admin/enquiries?view=done", p: "enquiry:view" } ] },
   { g: "Research & responses", icon: FlaskConical, items: [{ l: "Research workspace", h: "/admin/enquiries?view=research", p: "enquiry:research" }, { l: "Review queue", h: "/admin/enquiries?view=review", p: "enquiry:review" }] },
   { g: "Content", icon: FileText, items: [{ l: "All publications", h: "/admin/content", p: "content:write" }, { l: "Create publication", h: "/admin/content/new", p: "content:write" }, { l: "Editorial review", h: "/admin/content?status=in-review", p: "content:write" }, { l: "Scheduled", h: "/admin/content?status=scheduled", p: "content:write" }, { l: "Safety bulletins", h: "/admin/content?type=bulletin", p: "content:write" }, { l: "Newsletters", h: "/admin/content?type=newsletter", p: "content:write" }] },
-  { g: "Knowledge library", icon: Library, items: [{ l: "Drugs & FAQs", h: "/admin/library", p: "content:write" }] },
+  { g: "Knowledge library", icon: Library, items: [{ l: "FAQs", h: "/admin/library", p: "content:write" }] },
   { g: "Community", icon: MessagesSquare, items: [{ l: "Reports & moderation", h: "/admin/community", p: "community:moderate" }] },
   { g: "Users", icon: Users, items: [{ l: "Users & verification", h: "/admin/users", p: "users:view" }] },
   { g: "Communications", icon: Mail, items: [{ l: "Templates, subscribers, logs", h: "/admin/communications", p: "comms:manage" }] },

@@ -81,9 +81,7 @@ export function AskForm({ defaults, escalation, guidance, signedIn, allowGuest }
   const chip = (on: boolean) => `cursor-pointer rounded-full border px-3.5 py-2 text-[13px] font-semibold transition-all ${on ? "border-primary bg-primary text-white shadow-md" : "bg-surface hover:border-primary/50"}`;
   return (
     <div className="mx-auto max-w-3xl">
-      <div className="mb-5 flex items-center gap-1.5 overflow-x-auto pb-1" aria-label="Progress">
-        {STEPS.map((s, i) => (i === 4 && !showPatient ? null : <div key={s} className="flex items-center gap-2"><span className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold transition-colors ${i < step ? "bg-teal text-white" : i === step ? "bg-primary text-white" : "bg-surface-2 text-ink-3"}`}>{i < step ? <Check size={13} /> : i + 1}</span><span className={`hidden whitespace-nowrap text-xs font-semibold md:block ${i === step ? "text-ink" : "text-ink-3"}`}>{s}</span>{i < 6 && <span className="mx-1 h-px w-4 bg-line" />}</div>))}
-      </div>
+      <p className="mb-2 text-sm font-semibold" aria-live="polite">{STEPS[step]} <span className="font-normal text-ink-3">· step {step + 1 - (!showPatient && step > 4 ? 1 : 0)} of {STEPS.length - (showPatient ? 0 : 1)}</span></p>
       <div className="mb-6 h-1.5 overflow-hidden rounded-full bg-surface-2"><motion.div className="h-full rounded-full bg-gradient-to-r from-primary to-teal" animate={{ width: `${progress}%` }} transition={{ type: "spring", stiffness: 120, damping: 20 }} /></div>
       <div className="mb-5 flex gap-3 rounded-2xl border border-[var(--bad)]/30 bg-[var(--bad-tint)] p-4 text-[13px] text-bad"><AlertTriangle size={18} className="mt-0.5 shrink-0" /><p><b>Not an emergency channel.</b> {escalation}</p></div>
 

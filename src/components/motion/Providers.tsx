@@ -1,8 +1,8 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
-import { AnimatePresence, motion, useAnimationControls, useScroll, useSpring } from "motion/react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
@@ -25,10 +25,6 @@ const EASE = [0.65, 0, 0.25, 1] as const;
 
 export function Providers({ children }: { children: React.ReactNode }) {
   const router = useRouter();
-  const pathname = usePathname();
-  const curtain = useAnimationControls();
-  const busy = useRef(false);
-  const safety = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [dark, setDark] = useState(false);
   const { scrollYProgress } = useScroll();
@@ -45,28 +41,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
   }, []);
 
 
-  /* page transition curtain */
-  const reveal = useCallback(async () => {
-    if (safety.current) clearTimeout(safety.current);
-    await curtain.start({ y: "-100%", transition: { duration: 0.38, ease: EASE } });
-    curtain.set({ y: "100%" });
-    busy.current = false;
-    window.scrollTo(0, 0);
-    ScrollTrigger.refresh();
-  }, [curtain]);
-
-  const go = useCallback(async (href: string) => {
-    if (busy.current) return;
-    const here = window.location.pathname + window.location.search;
-    if (href === here) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { router.push(href); return; }
-    busy.current = true;
-    await curtain.start({ y: "0%", transition: { duration: 0.3, ease: EASE } });
-    router.push(href);
-    safety.current = setTimeout(reveal, 2500);
-  }, [curtain, reveal, router]);
-
-  useEffect(() => { if (busy.current) reveal(); }, [pathname, reveal]);
+  /* navigation: the page stays usable, only a thin top bar shows */
+  const [pending, start] = useTransition();
+  const go = useCallback((href: string) => start(() => router.push(href)), [router]);
 
   /* toasts */
   const push = useCallback((text: string, kind: Toast["kind"] = "ok") => {
@@ -82,15 +59,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
           <motion.div className="progress-bar" style={{ scaleX: progress }} />
           {children}
 
-          <motion.div
-            initial={{ y: "100%" }} animate={curtain} aria-hidden
-            className="pointer-events-none fixed inset-0 z-[110] flex items-center justify-center"
-            style={{ background: "var(--navy)" }}
-          >
-            <motion.svg width="56" height="56" viewBox="0 0 48 48" fill="none" stroke="white" strokeWidth="2.4" strokeLinecap="round" animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 4, ease: "linear" }}>
-              <circle cx="24" cy="24" r="6" /><path d="M24 4v10M24 34v10M4 24h10M34 24h10" opacity=".7" /><circle cx="24" cy="24" r="20" opacity=".25" />
-            </motion.svg>
-          </motion.div>
+          {pending && <motion.div role="status" aria-label="Loading page" className="progress-bar" style={{ height: 3, background: "var(--teal)" }} initial={{ scaleX: 0 }} animate={{ scaleX: 0.9 }} transition={{ duration: 4, ease: "easeOut" }} />}
 
           <div className="pointer-events-none fixed bottom-4 right-4 z-[130] flex w-[min(92vw,360px)] flex-col gap-2" aria-live="polite">
             <AnimatePresence>

@@ -6,7 +6,7 @@ import { SubscribeBox } from "@/components/home/SubscribeBox";
 export default async function Footer() {
   const s = await getSettings();
   const cols = [
-    ["Explore", [["About the DIU", "/about"], ["Drug library", "/drug-information"], ["Publications", "/publications"], ["Drug safety bulletins", "/drug-alerts"], ["Community", "/community"]]],
+    ["Explore", [["About the DIU", "/about"], ["Publications", "/publications"], ["Drug safety bulletins", "/drug-alerts"], ["Community", "/community"]]],
     ["Services", [["Ask the DIU", "/ask-the-diu"], ["Track an enquiry", "/track-request"], ["FAQs", "/faq"], ["Resources", "/resources"], ["Our team", "/team"]]],
     ["Legal", [["Privacy notice", "/privacy"], ["Terms of use", "/terms"], ["Disclaimer", "/disclaimer"], ["Community guidelines", "/community/guidelines"], ["Contact", "/contact"]]],
   ] as const;

@@ -14,14 +14,14 @@ import { useToast } from "@/components/motion/Providers";
 const L = ["indications", "contraindications", "warnings", "adverseEffects", "interactions", "monitoring", "counselling"] as const;
 const nl = (a?: string[]) => (a ?? []).join("\n");
 export function LibraryAdmin() {
-  const [tab, setTab] = useState("drugs"); const toast = useToast();
+  const [tab, setTab] = useState("faqs"); const toast = useToast();
   const drugs = useFetch<any[]>("/api/admin/drugs"), faqs = useFetch<any[]>("/api/admin/faqs");
   const [d, setD] = useState<any>(null); const [fq, setFq] = useState<any>(null);
   const save = async (url: string, body: any, done: () => void) => { try { await api(url, { body }); toast("Saved"); done(); } catch (x) { toast((x as Error).message, "error"); } };
   return (
     <>
       <PageHead title="Knowledge library" sub="Drug monographs and FAQs. Each needs a reviewer and review date." actions={<Button onClick={() => (tab === "drugs" ? setD({ slug: "", genericName: "", drugClass: "", overview: "", dose: "", brandNames: [], dosageForms: [], routes: [], verificationStatus: "pending-review" }) : setFq({ question: "", answer: "", topic: "General", published: true }))}><Plus size={15} />Add</Button>} />
-      <Tabs items={[{ value: "drugs", label: "Drugs" }, { value: "faqs", label: "FAQs" }]} value={tab} onChange={setTab} className="mb-5" />
+      <Tabs items={[{ value: "faqs", label: "FAQs" }]} value={tab} onChange={setTab} className="mb-5" />
       {tab === "drugs" && <Panel>{drugs.loading ? <Loading /> : <Table head={["Drug", "Class", "Review", "Last reviewed", ""]}>{(drugs.data ?? []).map((x) => <tr key={x._id}><td><b>{x.genericName}</b><span className="block text-xs text-ink-3">{(x.brandNames ?? []).join(", ")}</span></td><td>{x.drugClass}</td><td><StatusBadge status={x.verificationStatus === "verified" ? "verified" : "pending"} label={x.verificationStatus} /></td><td className="text-xs">{x.lastReviewed}</td><td><Button size="sm" variant="soft" onClick={() => setD({ ...x, id: x._id })}>Edit</Button></td></tr>)}</Table>}</Panel>}
       {tab === "faqs" && <Panel>{faqs.loading ? <Loading /> : <Table head={["Question", "Topic", "Published", ""]}>{(faqs.data ?? []).map((x) => <tr key={x._id}><td className="max-w-md">{x.question}</td><td>{x.topic}</td><td>{x.published ? "Yes" : "No"}</td><td><Button size="sm" variant="soft" onClick={() => setFq({ ...x, id: x._id })}>Edit</Button></td></tr>)}</Table>}</Panel>}
       <Modal wide open={!!d} onClose={() => setD(null)} title={d?.id ? "Edit drug" : "Add drug"}>

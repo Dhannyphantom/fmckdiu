@@ -8,6 +8,10 @@ import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Button } from "@/components/ui/Button";
 import { fmtDate } from "@/lib/format";
 
+import { DailyDose } from "@/components/home/DailyDose";
+import { today } from "@/lib/doses";
+import { getUser } from "@/lib/auth";
+
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
@@ -21,6 +25,7 @@ export default async function Home() {
   return (
     <>
       <Hero />
+      <DailyDose {...today()} signedIn={!!(await getUser())} />
       <Ticker />
       <HowItWorks />
 

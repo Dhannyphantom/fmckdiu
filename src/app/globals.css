@@ -155,3 +155,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--primary); }
 @keyframes sk { to { background-position: -200% 0; } }
 @media print { header, footer, .no-print { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; } }
+
+.input.pl-9, .input.pl-10, .input.pl-11 { padding-left: 2.85rem; }
+.hero-shot { animation: hero-shot 18s infinite; opacity: 0; }
+@keyframes hero-shot { 0% { opacity: 0; transform: scale(1.02); } 8%, 33% { opacity: 1; } 41%, 100% { opacity: 0; transform: scale(1.14); } }
+@media (prefers-reduced-motion: reduce) { .hero-shot { animation: none; } .hero-shot:first-child { opacity: 1; } }

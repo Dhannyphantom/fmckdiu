@@ -10,12 +10,12 @@ import { Modal } from "@/components/ui/Modal";
 
 type U = { id: string; name: string; roles: string[]; verified: boolean } | null;
 const NAV = [
-  { label: "Home", href: "/" }, { label: "Drug library", href: "/drug-information" }, { label: "Publications", href: "/publications" },
+  { label: "Home", href: "/" }, { label: "Publications", href: "/publications" },
   { label: "Community", href: "/community" }, { label: "Contact", href: "/contact" },
 ];
 
 /* ---------- search ---------- */
-type SR = { drugs: { slug: string; name: string; brands: string[]; drugClass: string }[]; publications: { slug: string; title: string; type: string }[]; faqs: { id: string; question: string }[] };
+type SR = { publications: { slug: string; title: string; type: string }[]; faqs: { id: string; question: string }[] };
 function SearchModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const go = useTransitionNav();
   const [q, setQ] = useState(""); const [r, setR] = useState<SR | null>(null);
@@ -28,12 +28,11 @@ function SearchModal({ open, onClose }: { open: boolean; onClose: () => void }) 
   const Row = ({ t, s, h }: { t: string; s: string; h: string }) => <button onClick={() => nav(h)} className="group flex items-center justify-between rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-surface-2"><span><span className="block text-sm font-semibold">{t}</span><span className="block text-xs capitalize text-ink-3">{s}</span></span><ArrowUpRight size={15} className="text-ink-3 opacity-0 transition-opacity group-hover:opacity-100" /></button>;
   return (
     <Modal open={open} onClose={onClose} title="Search">
-      <div className="relative"><Search size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-3" /><input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Medicines, brand names, publications…" className="input pl-10" aria-label="Search" /></div>
+      <div className="relative"><Search size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-3" /><input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search publications and FAQs" className="input pl-10" aria-label="Search" /></div>
       <div className="mt-3 flex min-h-20 flex-col gap-3">
         {!r && <p className="px-1 text-xs text-ink-3">Only approved public content is searchable. Enquiries are never shown here.</p>}
-        {r && !r.drugs.length && !r.publications.length && !r.faqs.length && <p className="py-6 text-center text-sm text-ink-3">No matches. <button className="font-semibold text-primary underline" onClick={() => nav("/ask-the-diu")}>Ask the DIU</button></p>}
-        {r?.drugs.length ? <div><p className="mb-1 px-3 text-[11px] font-bold text-ink-3">Medicines</p>{r.drugs.map((d) => <Row key={d.slug} h={`/drug-information/${d.slug}`} t={d.name} s={d.drugClass} />)}</div> : null}
-        {r?.publications.length ? <div><p className="mb-1 px-3 text-[11px] font-bold text-ink-3">Publications</p>{r.publications.map((p) => <Row key={p.slug} h={`/publications/${p.slug}`} t={p.title} s={p.type} />)}</div> : null}
+        {r && !r.publications.length && !r.faqs.length && <p className="py-6 text-center text-sm text-ink-3">No matches. <button className="font-semibold text-primary underline" onClick={() => nav("/ask-the-diu")}>Ask the DIU</button></p>}
+                {r?.publications.length ? <div><p className="mb-1 px-3 text-[11px] font-bold text-ink-3">Publications</p>{r.publications.map((p) => <Row key={p.slug} h={`/publications/${p.slug}`} t={p.title} s={p.type} />)}</div> : null}
         {r?.faqs.length ? <div><p className="mb-1 px-3 text-[11px] font-bold text-ink-3">FAQs</p>{r.faqs.map((f) => <Row key={f.id} h="/faq" t={f.question} s="FAQ" />)}</div> : null}
       </div>
     </Modal>
@@ -97,7 +96,7 @@ export default function Header({ user }: { user: U }) {
       <motion.header ref={ref} data-tone={tone} animate={{ y: hidden ? -110 : 0 }} initial={{ y: -80 }} transition={{ type: "spring", stiffness: 380, damping: 36 }} className="nav fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
         <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-3">
           <TLink href="/" className="flex items-center gap-2.5" aria-label="FMC Keffi Drug Information Unit, home">
-            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-white"><svg width="22" height="22" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round"><circle cx="24" cy="24" r="5" /><path d="M24 5v11M24 32v11M5 24h11M32 24h11" /></svg></span>
+            <img src="/fmck-logo.png" alt="" width={46} height={46} className="h-[46px] w-[46px] rounded-full bg-white p-0.5" />
             <span className="hidden font-display text-[15px] font-extrabold leading-none transition-colors sm:block" style={{ color: "var(--n-logo)" }}>FMCK<span className="opacity-60"> DIU</span></span>
           </TLink>
 
