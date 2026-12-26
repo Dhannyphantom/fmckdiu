@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
+import { PharmaScene, Icon } from "@/components/motion/Pharma";
 import { Flame, MessagesSquare, FileSearch } from "lucide-react";
 import { Button } from "./Button";
 import { Field, Select } from "./Field";
@@ -12,15 +13,15 @@ import { TLink } from "@/components/motion/TLink";
 const Shell = ({ title, sub, children }: { title: string; sub: string; children: React.ReactNode }) => (
   <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} className="mx-auto grid w-full max-w-5xl overflow-hidden rounded-[32px] border bg-surface md:grid-cols-2">
     <div className="relative flex flex-col justify-between gap-8 overflow-hidden bg-[#04201a] p-7 text-white md:p-10">
-      <motion.div aria-hidden animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 40, ease: "linear" }} className="absolute -right-24 -top-24 h-72 w-72 rounded-full border-[36px] border-dashed border-[#209c6a]/40" />
       <img src="/fmck-logo.png" alt="FMC Keffi" className="relative h-20 w-20 rounded-full bg-white p-1" />
+      <PharmaScene />
       <p className="h-display relative text-3xl md:text-4xl">Good medicine starts with a good question.</p>
       <ul className="relative hidden flex-col gap-4 md:flex">
         {([[Flame, "Keep your Daily Dose streak"], [MessagesSquare, "Join the discussions"], [FileSearch, "Track your enquiries"]] as const).map(([Icon, t], i) => (
           <motion.li key={t} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 + i * 0.12 }} className="flex items-center gap-3 font-semibold"><span className="grid h-10 w-10 place-items-center rounded-xl bg-white/10 text-[#f5b931]"><Icon size={20} /></span>{t}</motion.li>))}
       </ul>
     </div>
-    <div className="self-center p-7 md:p-10"><h1 className="font-display text-3xl font-extrabold">{title}</h1><p className="mt-1.5 text-sm text-ink-2">{sub}</p><div className="mt-6">{children}</div></div>
+    <div className="relative self-center overflow-hidden p-7 md:p-10"><span aria-hidden className="drift pointer-events-none absolute -right-4 -top-2 text-primary opacity-20"><Icon k="blister" size={120} /></span><span aria-hidden className="drift pointer-events-none absolute -bottom-3 right-6 text-primary opacity-20" style={{ animationDuration: "9s" }}><Icon k="capsule" size={90} /></span><h1 className="font-display text-3xl font-extrabold">{title}</h1><p className="mt-1.5 text-sm text-ink-2">{sub}</p><div className="mt-6">{children}</div></div>
   </motion.div>
 );
 const hardNav = (to: string) => { window.location.href = to; };

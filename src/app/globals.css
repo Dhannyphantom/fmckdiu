@@ -171,3 +171,12 @@ button:not(:disabled):active { scale: 0.97; }
 .page-head { --x: 80%; --y: 20%; background: radial-gradient(420px circle at var(--x) var(--y), rgb(32 156 106 / 0.45), transparent 70%), #04201a; color: #fff; }
 .story-img { transition: border-radius .45s var(--ease-out); border-radius: 14px; }
 .group:hover .story-img, .group:focus-within .story-img { border-radius: 40px 14px; }
+
+.drift { animation: drift ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translate(24px, -48px) rotate(70deg); } }
+.spin { animation: spin 26s linear infinite; }
+.fall { animation: fall 3s ease-in infinite both; }
+@keyframes fall { 0% { transform: translateY(0) rotate(-40deg); opacity: 0; } 20% { opacity: 1; } 75% { opacity: 1; } 100% { transform: translateY(150px) rotate(100deg) scale(.6); opacity: 0; } }
+.pulse-line { stroke-dasharray: 30 70; animation: pulse-line 2.6s linear infinite; }
+@keyframes pulse-line { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .drift, .spin, .fall, .pulse-line { animation: none; } }

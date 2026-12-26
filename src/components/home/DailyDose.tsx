@@ -11,7 +11,7 @@ import { REACTIONS } from "@/lib/doses";
 const ICONS = [ThumbsUp, Heart, Lightbulb, HandHeart];
 type State = { counts: number[]; mine: string | null; comments: { id: string; name: string; text: string }[] };
 
-export function DailyDose({ day, set, signedIn }: { day: string; set: { claim: string; fact: boolean; why: string }[]; signedIn: boolean }) {
+export function DailyDose({ day, set, signedIn }: { day: string; set: { claim: string; fact: boolean; why: string; tip: string }[]; signedIn: boolean }) {
   const [at, setAt] = useState(0); const [answers, setAnswers] = useState<boolean[]>([]); const [streak, setStreak] = useState(0);
   const [s, setS] = useState<State | null>(null);
   const [text, setText] = useState(""); const [v, setV] = useState("");
@@ -55,7 +55,9 @@ export function DailyDose({ day, set, signedIn }: { day: string; set: { claim: s
                   <div className="m-auto text-center" role="status">
                     <motion.div initial={{ scale: 0, rotate: -90 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring" }} className="mx-auto grid h-24 w-24 place-items-center rounded-full bg-[#f5b931] text-[#04201a]"><Trophy size={46} /></motion.div>
                     <p className="mt-4 font-display text-4xl font-extrabold">{score} of {set.length} correct</p>
-                    <p className="mt-2 text-white/75">Come back tomorrow for a new set and a longer streak.</p>
+                    <h3 className="mt-6 text-left font-display text-xl font-extrabold">Take these home</h3>
+                    <ul className="mt-3 flex flex-col gap-2 text-left">{set.map((x, i) => <motion.li key={x.claim} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.15 }} className="flex gap-3 rounded-2xl bg-white p-4 text-[#04201a]"><Lightbulb size={20} className="mt-0.5 shrink-0 text-[#b7791f]" /><span className="font-semibold">{x.tip}</span></motion.li>)}</ul>
+                    <p className="mt-4 text-white/75">Come back tomorrow for a new set.</p>
                     <button onClick={() => { setAt(0); setAnswers([]); }} className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/40 px-5 py-2.5 font-bold"><RotateCcw size={16} />Play again</button>
                   </div>
                 ) : (<>
