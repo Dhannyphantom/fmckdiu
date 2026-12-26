@@ -13,13 +13,13 @@ export type Pub = { id: string; slug: string; title: string; type: string; categ
 /** Standard card: photo on top, quiet text below. */
 export function PubCard({ p, className = "" }: { p: Pub; className?: string }) {
   return (
-    <article className={`card card-hover zoom group relative flex flex-col overflow-hidden ${className}`}>
-      <div className="relative aspect-[16/10] overflow-hidden"><Cover type={p.type} theme={p.coverTheme} severity={p.severity} image={p.image} slug={p.slug} className="absolute inset-0" />
+    <article className={`zoom group relative flex flex-col ${className}`}>
+      <div className="story-img relative aspect-[16/10] overflow-hidden"><Cover type={p.type} theme={p.coverTheme} severity={p.severity} image={p.image} slug={p.slug} className="absolute inset-0" />
         <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-bold text-[#0a1424] backdrop-blur">{typeLabel(p.type)}</span>
         <span className="arrow-chip absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#0a1424]"><ArrowUpRight size={16} /></span></div>
-      <div className="flex flex-1 flex-col gap-2 p-5">
+      <div className="flex flex-1 flex-col gap-2 pt-4">
         <p className="text-xs font-semibold text-ink-3">{p.category}</p>
-        <h3 className="font-display text-[17px] font-bold leading-snug"><TLink href={hrefOf(p)} className="after:absolute after:inset-0">{p.title}</TLink></h3>
+        <h3 className="font-display text-xl font-extrabold leading-snug group-hover:text-primary"><TLink href={hrefOf(p)} className="after:absolute after:inset-0">{p.title}</TLink></h3>
         <p className="line-clamp-2 text-sm text-ink-2">{p.summary}</p>
         <p className="mt-auto pt-2 text-xs text-ink-3">{fmtDate(p.publishedAt)}{p.severity ? "" : ` · ${p.author}`}</p>
       </div>

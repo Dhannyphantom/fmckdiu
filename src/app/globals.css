@@ -25,16 +25,16 @@
 }
 
 :root {
-  --primary: #0b3f91;
-  --primary-text: #0b3f91;
-  --primary-hover: #09326f;
-  --primary-tint: #e9f0fc;
+  --primary: #08653f;
+  --primary-text: #08653f;
+  --primary-hover: #054c2f;
+  --primary-tint: #e5f3ec;
   --teal: #0d8f86;
   --teal-text: #0d8f86;
   --teal-tint: #def3f1;
-  --navy: #0a1424;
+  --navy: #04201a;
   --bg: #ffffff;
-  --bg-soft: #f2f6fb;
+  --bg-soft: #f3f7f4;
   --surface: #ffffff;
   --surface-2: #f5f7fa;
   --line: #e3e9f1;
@@ -47,22 +47,22 @@
   --warn-tint: #fdf0d8;
   --bad: #b3261e;
   --bad-tint: #fce8e6;
-  --info-tint: #e9f0fc;
+  --info-tint: #e5f3ec;
   --shadow-card: 0 1px 2px rgba(12, 22, 38, 0.04), 0 8px 24px -12px rgba(12, 22, 38, 0.12);
   --font-display: "Manrope", "Inter", system-ui, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mesh-a: #9cc2ff;
+  --mesh-a: #a5e0c3;
   --mesh-b: #7fe0d6;
-  --mesh-c: #cfe1ff;
+  --mesh-c: #d3efe1;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Dark theme: neutral graphite, hairline borders, no glow. Fills stay accessible with white text. */
 .dark {
-  --primary: #2f64d9;
-  --primary-text: #8fb5ff;
-  --primary-hover: #4577e6;
-  --primary-tint: rgba(143, 181, 255, 0.12);
+  --primary: #17875a;
+  --primary-text: #72d9a8;
+  --primary-hover: #209c6a;
+  --primary-tint: rgba(114, 217, 168, 0.12);
   --teal: #0f8f84;
   --teal-text: #5fd3c8;
   --teal-tint: rgba(95, 211, 200, 0.12);
@@ -81,11 +81,11 @@
   --warn-tint: rgba(230, 179, 90, 0.12);
   --bad: #ff8a80;
   --bad-tint: rgba(255, 138, 128, 0.12);
-  --info-tint: rgba(143, 181, 255, 0.12);
+  --info-tint: rgba(114, 217, 168, 0.12);
   --shadow-card: none;
-  --mesh-a: #1b3a7a;
+  --mesh-a: #0f4a32;
   --mesh-b: #0d5a55;
-  --mesh-c: #14264d;
+  --mesh-c: #0b2e21;
 }
 .dark .text-primary, .dark .hover\:text-primary:hover, .dark .group:hover .group-hover\:text-primary { color: var(--primary-text); }
 .dark .text-teal { color: var(--teal-text); }
@@ -130,7 +130,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--primary); }
 /* adaptive navbar: tone follows the content underneath */
 .nav { transition: color 0.25s; }
 .nav[data-tone="light"] { --n-bg: color-mix(in srgb, var(--surface) 86%, transparent); --n-fg: var(--ink-2); --n-fg-strong: var(--ink); --n-line: var(--line); --n-hover: var(--surface-2); --n-active-bg: var(--ink); --n-active-fg: var(--bg); --n-cta-bg: var(--ink); --n-cta-fg: var(--bg); --n-logo: var(--ink); }
-.nav[data-tone="dark"] { --n-bg: rgba(255, 255, 255, 0.1); --n-fg: rgba(255, 255, 255, 0.78); --n-fg-strong: #fff; --n-line: rgba(255, 255, 255, 0.18); --n-hover: rgba(255, 255, 255, 0.12); --n-active-bg: #fff; --n-active-fg: #0a1424; --n-cta-bg: #fff; --n-cta-fg: #0a1424; --n-logo: #fff; }
+.nav[data-tone="dark"] { --n-bg: rgba(255, 255, 255, 0.1); --n-fg: rgba(255, 255, 255, 0.78); --n-fg-strong: #fff; --n-line: rgba(255, 255, 255, 0.18); --n-hover: rgba(255, 255, 255, 0.12); --n-active-bg: #fff; --n-active-fg: #04201a; --n-cta-bg: #fff; --n-cta-fg: #04201a; --n-logo: #fff; }
 .nav-pill, .nav-circle, .nav-cta { background: var(--n-bg); border: 1px solid var(--n-line); color: var(--n-fg-strong); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); transition: background 0.25s, border-color 0.25s, color 0.25s; }
 .nav-cta { background: var(--n-cta-bg); color: var(--n-cta-fg); border-color: transparent; }
 
@@ -160,3 +160,14 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--primary); }
 .hero-shot { animation: hero-shot 18s infinite; opacity: 0; }
 @keyframes hero-shot { 0% { opacity: 0; transform: scale(1.02); } 8%, 33% { opacity: 1; } 41%, 100% { opacity: 0; transform: scale(1.14); } }
 @media (prefers-reduced-motion: reduce) { .hero-shot { animation: none; } .hero-shot:first-child { opacity: 1; } }
+
+/* UI upgrade */
+.card { border-radius: 16px; box-shadow: none; }
+.input { min-height: 46px; }
+.eyebrow:has(+ .h-display) { display: none; }
+h1, h2, h3 { text-wrap: balance; }
+:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 3px; }
+button:not(:disabled):active { scale: 0.97; }
+.page-head { --x: 80%; --y: 20%; background: radial-gradient(420px circle at var(--x) var(--y), rgb(32 156 106 / 0.45), transparent 70%), #04201a; color: #fff; }
+.story-img { transition: border-radius .45s var(--ease-out); border-radius: 14px; }
+.group:hover .story-img, .group:focus-within .story-img { border-radius: 40px 14px; }

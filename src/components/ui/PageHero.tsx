@@ -1,15 +1,14 @@
 "use client";
 import { motion } from "motion/react";
 
-/** Calm page header: small eyebrow, one clear title, one line of context. */
-export function PageHero({ eyebrow, title, lead, children }: { eyebrow?: string; title: string; lead?: string; children?: React.ReactNode }) {
+export function PageHero({ title, lead, children }: { eyebrow?: string; title: string; lead?: string; children?: React.ReactNode }) {
   return (
-    <section data-nav="light" className="relative overflow-hidden border-b bg-bg-soft pb-12 pt-32 sm:pt-40">
-      <div className="wrap relative">
-        {eyebrow && <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} className="eyebrow mb-3">{eyebrow}</motion.p>}
-        <motion.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} className="h-display max-w-3xl text-4xl sm:text-6xl">{title}</motion.h1>
-        {lead && <motion.p initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.08 }} className="mt-4 max-w-xl text-lg text-ink-2">{lead}</motion.p>}
-        {children && <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.15 }} className="mt-6">{children}</motion.div>}
+    <section data-nav="dark" className="page-head pb-12 pt-32 sm:pt-40"
+      onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--x", `${e.clientX - r.left}px`); e.currentTarget.style.setProperty("--y", `${e.clientY - r.top}px`); }}>
+      <div className="wrap">
+        <motion.h1 initial={{ clipPath: "inset(0 100% 0 0)" }} animate={{ clipPath: "inset(0 0% 0 0)" }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} className="h-display max-w-4xl text-[clamp(2.5rem,7vw,5rem)]">{title}</motion.h1>
+        {lead && <p className="mt-5 max-w-xl border-t border-white/25 pt-4 text-lg text-white/80">{lead}</p>}
+        {children && <div className="mt-6">{children}</div>}
       </div>
     </section>
   );
