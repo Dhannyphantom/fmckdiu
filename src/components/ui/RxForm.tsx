@@ -13,8 +13,8 @@ export function RxForm({ children, title }: { children: React.ReactNode; title: 
   useEffect(measure);
   const mood = shy ? "No peeking!" : done === 1 ? "Ready to dispense!" : done > 0 ? "Looking good, keep going." : "Let’s fill this prescription.";
   return (
-    <div ref={ref} onInput={measure} onChange={measure} onFocus={(e) => setShy((e.target as HTMLInputElement).type === "password")} onBlur={() => setShy(false)} className="rx overflow-hidden rounded-[28px] border-2 bg-surface">
-      <div className="flex items-center gap-4 bg-[#04201a] p-5 text-white">
+    <div ref={ref} onInput={measure} onChange={measure} onFocus={(e) => setShy((e.target as HTMLInputElement).type === "password")} onBlur={() => setShy(false)} className="rx rounded-[28px] border-2 bg-surface">
+      <div className="flex items-center gap-4 rounded-t-[26px] bg-[#04201a] p-5 text-white">
         <motion.svg aria-hidden width="62" height="62" viewBox="0 0 64 64" className="shrink-0" animate={done === 1 ? { rotate: [0, -14, 14, -8, 0], y: [0, -8, 0] } : { rotate: -8 + done * 16 }} transition={{ duration: 0.6 }}>
           <rect x="14" y="3" width="36" height="58" rx="18" fill="#fff" /><path d="M14 33h36v10a18 18 0 0 1-36 0z" fill="#f5b931" />
           <g stroke="#04201a" strokeWidth="3" strokeLinecap="round" fill="none">

@@ -1,5 +1,6 @@
 "use client";
 import { useId } from "react";
+import { PillSelect } from "./PillSelect";
 
 type Common = { label: string; hint?: string; error?: string; className?: string };
 export function Field({ label, hint, error, className = "", ...p }: Common & React.InputHTMLAttributes<HTMLInputElement>) {
@@ -27,9 +28,7 @@ export function Select({ label, options, className = "", ...p }: { label: string
   return (
     <div className={className}>
       <label className="label" htmlFor={id}>{label}{p.required && <span className="text-bad"> *</span>}</label>
-      <select id={id} className="input" {...p}>
-        {options.map((o) => typeof o === "string" ? <option key={o} value={o}>{o}</option> : <option key={o.value} value={o.value}>{o.label}</option>)}
-      </select>
+      <PillSelect id={id} label={label} value={String(p.value ?? "")} options={options} onChange={(v) => p.onChange?.({ target: { value: v } } as React.ChangeEvent<HTMLSelectElement>)} />
     </div>
   );
 }

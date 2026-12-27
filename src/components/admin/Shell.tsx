@@ -1,71 +1,97 @@
 "use client";
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "motion/react";
-import { LayoutDashboard, Inbox, FlaskConical, FileText, Users, Mail, BarChart3, Settings, ScrollText, Menu, X, Library, MessagesSquare, LogOut, Moon, Sun, Globe, ChevronRight } from "lucide-react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { AnimatePresence, motion, MotionConfig } from "motion/react";
+import { LayoutDashboard, Inbox, FileText, Users, Mail, BarChart3, Settings, ScrollText, Search, Plus, Library, MessagesSquare, LogOut, Moon, Sun, Globe } from "lucide-react";
 import { TLink } from "@/components/motion/TLink";
 import { useTheme } from "@/components/motion/Providers";
+import { PharmaScene } from "@/components/motion/Pharma";
 import { api } from "@/lib/client";
 import { ROLE_LABELS, type Role, type Perm } from "@/lib/rbac";
 
 type Item = { l: string; h: string; p?: Perm };
-const GROUPS: { g: string; icon: React.ElementType; items: Item[] }[] = [
-  { g: "Overview", icon: LayoutDashboard, items: [{ l: "Dashboard", h: "/admin" }] },
-  { g: "Drug enquiries", icon: Inbox, items: [
-    { l: "All enquiries", h: "/admin/enquiries", p: "enquiry:view" }, { l: "New / pending", h: "/admin/enquiries?view=new", p: "enquiry:triage" }, { l: "Urgent", h: "/admin/enquiries?view=urgent", p: "enquiry:view" },
-    { l: "Assigned to me", h: "/admin/enquiries?view=mine", p: "enquiry:view" }, { l: "Awaiting requester", h: "/admin/enquiries?view=awaiting", p: "enquiry:view" }, { l: "Under review", h: "/admin/enquiries?view=review", p: "enquiry:view" }, { l: "Responded / closed", h: "/admin/enquiries?view=done", p: "enquiry:view" } ] },
-  { g: "Research & responses", icon: FlaskConical, items: [{ l: "Research workspace", h: "/admin/enquiries?view=research", p: "enquiry:research" }, { l: "Review queue", h: "/admin/enquiries?view=review", p: "enquiry:review" }] },
-  { g: "Content", icon: FileText, items: [{ l: "All publications", h: "/admin/content", p: "content:write" }, { l: "Create publication", h: "/admin/content/new", p: "content:write" }, { l: "Editorial review", h: "/admin/content?status=in-review", p: "content:write" }, { l: "Scheduled", h: "/admin/content?status=scheduled", p: "content:write" }, { l: "Safety bulletins", h: "/admin/content?type=bulletin", p: "content:write" }, { l: "Newsletters", h: "/admin/content?type=newsletter", p: "content:write" }] },
-  { g: "Knowledge library", icon: Library, items: [{ l: "FAQs", h: "/admin/library", p: "content:write" }] },
-  { g: "Community", icon: MessagesSquare, items: [{ l: "Reports & moderation", h: "/admin/community", p: "community:moderate" }] },
-  { g: "Users", icon: Users, items: [{ l: "Users & verification", h: "/admin/users", p: "users:view" }] },
-  { g: "Communications", icon: Mail, items: [{ l: "Templates, subscribers, logs", h: "/admin/communications", p: "comms:manage" }] },
-  { g: "Reports", icon: BarChart3, items: [{ l: "Analytics & exports", h: "/admin/reports", p: "reports:view" }] },
-  { g: "System", icon: Settings, items: [{ l: "Settings", h: "/admin/settings", p: "settings:manage" }, { l: "Audit logs", h: "/admin/audit", p: "audit:view" }] },
+type Link_ = Item & { i: React.ElementType; tabs?: Item[] };
+const view = (l: string, v: string, p: Perm = "enquiry:view"): Item => ({ l, h: `/admin/enquiries?view=${v}`, p });
+const GROUPS: { g: string; items: Link_[] }[] = [
+  { g: "Desk", items: [
+    { l: "Home", h: "/admin", i: LayoutDashboard },
+    { l: "Enquiries", h: "/admin/enquiries", p: "enquiry:view", i: Inbox, tabs: [{ l: "All", h: "/admin/enquiries" }, view("New", "new", "enquiry:triage"), view("Urgent", "urgent"), view("Mine", "mine"), view("Research", "research", "enquiry:research"), view("Review", "review"), view("Awaiting", "awaiting"), view("Done", "done")] },
+  ] },
+  { g: "Publish", items: [
+    { l: "Publications", h: "/admin/content", p: "content:write", i: FileText, tabs: [{ l: "All", h: "/admin/content" }, { l: "Create new", h: "/admin/content/new" }, { l: "In review", h: "/admin/content?status=in-review" }, { l: "Scheduled", h: "/admin/content?status=scheduled" }, { l: "Bulletins", h: "/admin/content?type=bulletin" }, { l: "Newsletters", h: "/admin/content?type=newsletter" }] },
+    { l: "FAQs", h: "/admin/library", p: "content:write", i: Library },
+  ] },
+  { g: "People", items: [
+    { l: "Community", h: "/admin/community", p: "community:moderate", i: MessagesSquare },
+    { l: "Users", h: "/admin/users", p: "users:view", i: Users },
+    { l: "Messages", h: "/admin/communications", p: "comms:manage", i: Mail },
+  ] },
+  { g: "System", items: [
+    { l: "Reports", h: "/admin/reports", p: "reports:view", i: BarChart3 },
+    { l: "Settings", h: "/admin/settings", p: "settings:manage", i: Settings },
+    { l: "Audit log", h: "/admin/audit", p: "audit:view", i: ScrollText },
+  ] },
 ];
 
 export function AdminShell({ user, perms, children }: { user: { name: string; roles: string[] }; perms: string[]; children: React.ReactNode }) {
-  const path = usePathname(); const { dark, toggle } = useTheme();
-  const [open, setOpen] = useState(false);
-  const [search, setSearch] = useState("");
-  const [q, setQ] = useState("");
-  useEffect(() => { setOpen(false); setQ(window.location.search); }, [path]);
-  const groups = GROUPS.map((g) => ({ ...g, items: g.items.filter((i) => !i.p || perms.includes(i.p)) })).filter((g) => g.items.length);
-  const here = (h: string) => { const [p, qs] = h.split("?"); return path === p && (qs ? q.includes(qs) : !q || h === "/admin" || !GROUPS.some((g) => g.items.some((i) => i.h.startsWith(p + "?") && q.includes(i.h.split("?")[1])))); };
-  const nav = (
-    <nav className="flex flex-col gap-5 p-4" aria-label="Admin" data-lenis-prevent>
-      {groups.map((g) => (
-        <div key={g.g}>
-          <p className="mb-1.5 flex items-center gap-2 px-3 text-[11px] font-bold text-white/45"><g.icon size={13} />{g.g}</p>
-          {g.items.map((i) => { const on = here(i.h); return (
-            <TLink key={i.h} href={i.h} className={`relative flex items-center justify-between rounded-xl px-3 py-2 text-[13px] font-medium transition-colors ${on ? "text-white" : "text-white/65 hover:text-white"}`}>
-              {on && <motion.span layoutId="adm-active" className="absolute inset-0 rounded-xl bg-white/12" transition={{ type: "spring", stiffness: 420, damping: 36 }} />}
-              <span className="relative">{i.l}</span>{on && <ChevronRight size={14} className="relative" />}
-            </TLink>); })}
-        </div>
-      ))}
-    </nav>
-  );
+  const path = usePathname(); const query = useSearchParams().toString(); const router = useRouter(); const { dark, toggle } = useTheme();
+  const [open, setOpen] = useState(false); const [q, setQ] = useState("");
+  const can = (i: Item) => !i.p || perms.includes(i.p);
+  const groups = GROUPS.map((g) => ({ ...g, items: g.items.filter(can) })).filter((g) => g.items.length);
+  const links = groups.flatMap((g) => g.items);
+  const section = links.find((l) => (l.h === "/admin" ? path === l.h : path.startsWith(l.h)));
+  const full = query ? `${path}?${query}` : path;
+  const every = links.flatMap((l) => [l, ...(l.tabs?.filter((t) => can(t) && t.h !== l.h).map((t) => ({ l: `${l.l}: ${t.l}`, h: t.h })) ?? [])]);
+  const hits = every.filter((e) => e.l.toLowerCase().includes(q.trim().toLowerCase()));
+  useEffect(() => { const k = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key === "k") { e.preventDefault(); setOpen((o) => !o); } if (e.key === "Escape") setOpen(false); }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, []);
+  useEffect(() => { setOpen(false); setQ(""); }, [full]);
+  const icon = "flex h-10 w-10 items-center justify-center rounded-full border bg-surface";
   return (
-    <div className="min-h-screen bg-bg-soft lg:grid lg:grid-cols-[272px_1fr]">
-      <aside className="sticky top-0 hidden h-screen flex-col overflow-y-auto bg-navy lg:flex" data-lenis-prevent>
-        <TLink href="/admin" className="flex items-center gap-3 border-b border-white/10 p-5 text-white"><span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-primary to-teal"><svg width="18" height="18" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round"><circle cx="24" cy="24" r="5" /><path d="M24 6v10M24 32v10M6 24h10M32 24h10" /></svg></span><span><b className="font-display text-[15px]">DIU Console</b><span className="block text-[11px] text-white/50">FMC Keffi</span></span></TLink>
-        {nav}
-      </aside>
-      <AnimatePresence>{open && (<><motion.div className="fixed inset-0 z-[80] bg-black/50 lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)} /><motion.aside className="fixed inset-y-0 left-0 z-[90] w-72 overflow-y-auto bg-navy lg:hidden" initial={{ x: -300 }} animate={{ x: 0 }} exit={{ x: -300 }} transition={{ type: "spring", stiffness: 340, damping: 34 }}><div className="flex justify-end p-3"><button aria-label="Close menu" onClick={() => setOpen(false)} className="text-white"><X /></button></div>{nav}</motion.aside></>)}</AnimatePresence>
-      <div className="min-w-0">
-        <header className="sticky top-0 z-30 flex items-center gap-3 border-b bg-bg/85 px-4 py-3 backdrop-blur lg:px-8">
-          <button className="lg:hidden" aria-label="Open menu" onClick={() => setOpen(true)}><Menu /></button>
-          <form className="relative max-w-md flex-1" onSubmit={(e) => { e.preventDefault(); if (search.trim()) window.location.href = `/admin/enquiries?q=${encodeURIComponent(search)}`; }}><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search enquiries by reference, drug, requester…" aria-label="Global admin search" className="input rounded-full py-2 text-[13px]" /></form>
-          <div className="ml-auto flex items-center gap-2">
-            <TLink href="/" className="hidden items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold sm:flex"><Globe size={13} />View site</TLink>
-            <button onClick={toggle} aria-label="Toggle dark mode" className="flex h-9 w-9 items-center justify-center rounded-full border">{dark ? <Sun size={15} /> : <Moon size={15} />}</button>
-            <div className="hidden text-right text-xs leading-tight sm:block"><b>{user.name}</b><span className="block text-ink-3">{user.roles.map((r) => ROLE_LABELS[r as Role] ?? r).join(", ")}</span></div>
-            <button aria-label="Sign out" onClick={async () => { await api("/api/auth/logout", { method: "POST", body: {} }); window.location.href = "/login"; }} className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-white"><LogOut size={15} /></button>
-          </div>
-        </header>
-        <main id="main" className="p-4 lg:p-8">{children}</main>
+    <MotionConfig reducedMotion="user">
+      <div className="admin min-h-screen pb-24 lg:grid lg:grid-cols-[232px_1fr] lg:pb-0">
+        <aside className="sticky top-0 hidden h-screen flex-col gap-5 overflow-y-auto rounded-r-[32px] bg-[#04201a] p-4 text-white lg:flex" data-lenis-prevent>
+          <TLink href="/admin" className="flex items-center gap-3"><img src="/fmck-logo.png" alt="" className="h-11 w-11 rounded-full bg-white p-0.5" /><b className="font-display">DIU Console</b></TLink>
+          <nav aria-label="Admin" className="flex flex-col gap-4">
+            {groups.map((g) => (<div key={g.g}><p className="mb-1 px-3 text-xs font-bold text-[#72d9a8]">{g.g}</p>
+              {g.items.map((l) => { const on = l === section; return (
+                <motion.div key={l.h} whileHover={{ x: 5 }}><TLink href={l.h} className={`relative flex items-center gap-3 rounded-full px-3 py-2.5 text-sm font-semibold ${on ? "text-[#04201a]" : "text-white/75"}`}>
+                  {on && <motion.span layoutId="adm-active" className="absolute inset-0 rounded-full bg-[#f5b931]" />}<l.i size={17} className="relative" /><span className="relative">{l.l}</span>
+                </TLink></motion.div>); })}
+            </div>))}
+          </nav>
+        </aside>
+        <div className="min-w-0">
+          <header className="sticky top-0 z-30 flex items-center gap-2 border-b bg-bg/90 px-4 py-3 backdrop-blur lg:px-8">
+            <button onClick={() => setOpen(true)} className="flex min-w-0 max-w-sm flex-1 items-center gap-3 rounded-full border-2 bg-surface px-4 py-2.5 text-sm text-ink-3"><Search size={16} /><span className="truncate">Jump to anything</span><kbd className="ml-auto hidden text-xs sm:block">Ctrl K</kbd></button>
+            <div className="ml-auto flex items-center gap-2">
+              <TLink href="/" aria-label="View site" className={icon}><Globe size={16} /></TLink>
+              <button onClick={toggle} aria-label="Toggle dark mode" className={icon}>{dark ? <Sun size={16} /> : <Moon size={16} />}</button>
+              <div className="hidden text-right text-xs leading-tight md:block"><b>{user.name}</b><span className="block text-ink-3">{user.roles.map((r) => ROLE_LABELS[r as Role] ?? r).join(", ")}</span></div>
+              <button aria-label="Sign out" onClick={async () => { await api("/api/auth/logout", { method: "POST", body: {} }); window.location.href = "/login"; }} className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white"><LogOut size={16} /></button>
+            </div>
+          </header>
+          <main id="main" className="p-4 lg:p-8">
+            {section?.tabs && <div className="mb-6 flex flex-wrap gap-2">{section.tabs.filter(can).map((t) => <TLink key={t.h} href={t.h} className={`relative rounded-full border-2 px-4 py-2 text-sm font-bold ${full === t.h ? "border-transparent text-white" : "bg-surface text-ink-2"}`}>{full === t.h && <motion.span layoutId="adm-tab" className="absolute -inset-0.5 rounded-full bg-primary" />}<span className="relative flex items-center gap-1">{t.h.endsWith("/new") && <Plus size={14} />}{t.l}</span></TLink>)}</div>}
+            {path === "/admin" && (
+              <motion.section initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} className="mb-8 overflow-hidden rounded-[32px] bg-[#04201a] p-6 text-white sm:p-8">
+                <div className="flex items-center justify-between gap-6"><div><p className="h-display text-3xl sm:text-4xl">Welcome, {user.name.replace(/ \(sample\)/, "")}</p><p className="mt-2 text-white/70">Pick up where the unit needs you.</p></div><div className="hidden w-56 shrink-0 xl:block"><PharmaScene /></div></div>
+                <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">{links.filter((l) => l.h !== "/admin").slice(0, 4).map((l, i) => <motion.div key={l.h} initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.15 + i * 0.08, type: "spring" }} whileHover={{ y: -6, rotate: -2 }}><TLink href={l.h} className="block rounded-3xl"><span className="flex flex-col gap-3 rounded-3xl p-4 font-extrabold text-[#04201a]" style={{ background: ["#f5b931", "#4ade80", "#fb7185", "#60a5fa"][i] }}><l.i size={28} />{l.l}</span></TLink></motion.div>)}</div>
+              </motion.section>)}
+            {children}
+          </main>
+        </div>
+        <nav aria-label="Quick menu" className="fixed inset-x-3 bottom-3 z-40 flex justify-around rounded-full bg-[#04201a] p-2 text-white shadow-2xl lg:hidden">
+          {links.slice(0, 4).map((l) => <TLink key={l.h} href={l.h} aria-label={l.l} className={`grid h-12 w-12 place-items-center rounded-full ${l === section ? "bg-[#f5b931] text-[#04201a]" : ""}`}><l.i size={20} /></TLink>)}
+          <button aria-label="All sections" onClick={() => setOpen(true)} className="grid h-12 w-12 place-items-center rounded-full"><Search size={20} /></button>
+        </nav>
+        <AnimatePresence>{open && (
+          <motion.div className="fixed inset-0 z-[90] bg-black/50 p-4 pt-[12vh]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)}>
+            <motion.div role="dialog" aria-label="Jump to" initial={{ y: -30, scale: 0.95 }} animate={{ y: 0, scale: 1 }} onClick={(e) => e.stopPropagation()} className="mx-auto max-w-lg rounded-[28px] bg-surface p-3 shadow-2xl">
+              <form onSubmit={(e) => { e.preventDefault(); if (hits[0]) router.push(hits[0].h); else if (q.trim() && perms.includes("enquiry:view")) window.location.href = `/admin/enquiries?q=${encodeURIComponent(q)}`; setOpen(false); }}><input autoFocus value={q} onChange={(e) => setQ(e.target.value)} className="input" aria-label="Find a page or enquiry" placeholder="Page name, or enquiry reference then Enter" /></form>
+              <ul className="mt-2 max-h-[50vh] overflow-y-auto" data-lenis-prevent>{hits.map((h) => <li key={h.h}><TLink href={h.h} className="block rounded-full px-4 py-2.5 text-sm font-semibold hover:bg-primary-tint">{h.l}</TLink></li>)}</ul>
+            </motion.div>
+          </motion.div>)}</AnimatePresence>
       </div>
-    </div>
+    </MotionConfig>
   );
 }

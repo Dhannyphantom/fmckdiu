@@ -193,3 +193,12 @@ input[type="checkbox"] { appearance: none; flex-shrink: 0; width: 40px; height: 
 input[type="checkbox"]:checked { border-color: var(--primary); background: radial-gradient(circle 7px at 27px 50%, #fff 98%, transparent) var(--primary); }
 .perforation { height: 14px; margin-top: -7px; background: radial-gradient(circle, var(--surface) 6px, transparent 6.5px) 0 0 / 22px 14px repeat-x; }
 .pills { background-image: repeating-linear-gradient(115deg, transparent 0 10px, rgb(255 255 255 / .45) 10px 16px); }
+/* admin console */
+.admin .card { border-radius: 24px; border-width: 2px; transition: translate .25s var(--ease-out), border-color .25s; animation: adm-in .5s var(--ease-out) backwards; }
+.admin .card:nth-child(2) { animation-delay: .07s; } .admin .card:nth-child(3) { animation-delay: .14s; } .admin .card:nth-child(n+4) { animation-delay: .2s; }
+.admin .card:hover { border-color: var(--primary-text); }
+.admin tbody tr { animation: adm-in .4s var(--ease-out) backwards; transition: background-color .2s; }
+.admin tbody tr:nth-child(2) { animation-delay: .04s; } .admin tbody tr:nth-child(3) { animation-delay: .08s; } .admin tbody tr:nth-child(n+4) { animation-delay: .12s; }
+.admin tbody tr:hover { background: var(--primary-tint); }
+@keyframes adm-in { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) { .admin .card, .admin tbody tr { animation: none; } }
