@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { PageHero } from "@/components/ui/PageHero";
 import { AskFlows } from "@/components/ui/AskFlows";
 import { getUser } from "@/lib/auth";
 import { getSettings } from "@/lib/settings";
 import { db } from "@/lib/db";
 
-export const metadata: Metadata = { title: "Ask the DIU", description: "Submit a structured drug information enquiry to the Drug Information Unit." };
+export const metadata = pageMeta("/ask-the-diu", "Ask a Pharmacist about Medicines", "Send a medicine question to the Drug Information Unit, FMC Keffi, and track your answer.");
 export const dynamic = "force-dynamic";
 
 export default async function Page() {

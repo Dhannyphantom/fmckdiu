@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { db } from "@/lib/db";
 import { PageHero } from "@/components/ui/PageHero";
 import { Accordion } from "@/components/ui/Accordion";
-export const metadata: Metadata = { title: "FAQs" };
+export const metadata = pageMeta("/faq", "Frequently Asked Questions about Medicines", "Answers to common questions about medicines and the Drug Information Unit.");
 export const dynamic = "force-dynamic";
 export default async function Page() {
   const f = await db.find("faqs", { published: true });

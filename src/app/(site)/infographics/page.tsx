@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { listPublished, cardOf } from "@/lib/content";
 import { PageHero } from "@/components/ui/PageHero";
 import { PubExplorer } from "@/components/ui/PubExplorer";
 import type { Pub } from "@/components/ui/PubCards";
 
-export const metadata: Metadata = { title: "Learn at a glance", description: "Accessible visual summaries, each with a text description." };
+export const metadata = pageMeta("/infographics", "Medicine Safety Infographics", "Simple visual guides to using medicines safely.");
 export const dynamic = "force-dynamic";
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ type?: string }> }) {

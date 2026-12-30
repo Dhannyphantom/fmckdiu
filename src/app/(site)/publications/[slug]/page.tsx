@@ -1,10 +1,14 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import { db } from "@/lib/db";
 import { PubDetail } from "@/components/ui/PubDetail";
 export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = await db.findOne("publications", { slug: (await params).slug, status: "published" });
-  return p ? { title: p.title, description: p.seoDescription || p.summary, alternates: { canonical: `/publications/${p.slug}` } } : {};
+  if (!p) return {};
+  const meta = pageMeta(`/publications/${p.slug}`, p.title, p.seoDescription || p.summary);
+  const img = typeof p.image === "string" && p.image ? p.image : "/og-image.png";
+  return { ...meta, openGraph: { ...meta.openGraph, type: "article", images: [img] }, twitter: { ...meta.twitter, images: [img] } };
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   return <PubDetail slug={(await params).slug} back={["Publications", "/publications"]} />;

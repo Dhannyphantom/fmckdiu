@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { ProsePage } from "@/components/ui/Prose";
-export const metadata: Metadata = { title: "Privacy notice" };
+export const metadata = pageMeta("/privacy", "Privacy Notice", "How the Drug Information Unit handles your information.");
 export default function Page() {
   return (<ProsePage eyebrow="Legal" title="Privacy notice" lead="DRAFT for approval by the hospital's authorised privacy and legal personnel before launch.">
     <h2>What we collect</h2><p>Account details (name, email, designation, institution), the content of your enquiries and messages, and basic usage logs. We ask you not to include patient names, hospital numbers or identifying images.</p>

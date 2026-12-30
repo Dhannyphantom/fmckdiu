@@ -9,7 +9,7 @@ import { notify } from "@/lib/notify";
 const schema = z.object({
   name: z.string().min(2).max(100),
   email: z.string().email().max(160),
-  password: z.string().min(10, "Use at least 10 characters").max(128),
+  password: z.string().min(6, "Use at least 6 characters").max(128),
   designation: z.enum(REQUESTER_CATEGORIES),
   institution: z.string().max(160).optional().default(""),
 });

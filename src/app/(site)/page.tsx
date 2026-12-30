@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { db } from "@/lib/db";
 import { listPublished, cardOf } from "@/lib/content";
 import { Hero } from "@/components/home/Hero";
@@ -46,3 +47,5 @@ export default async function Home() {
     </>
   );
 }
+
+export const metadata = pageMeta("/", "Drug Information Unit, FMC Keffi", "Ask the Drug Information Unit at Federal Medical Centre Keffi about medicines. Pharmacist answers, safety alerts and health education.");

@@ -14,12 +14,14 @@ export async function notify(n: N) {
     const text = `${n.body}\n\n${n.link ? `Open: ${process.env.NEXT_PUBLIC_SITE_URL ?? ""}${n.link}\n\n` : ""}— ${s.senderName}\n${s.disclaimer}`;
     let status = "logged";
     let error: string | undefined;
-    if (process.env.RESEND_API_KEY) {
+    if (process.env.BREVO_API_KEY) {
       try {
-        const r = await fetch("https://api.resend.com/emails", {
+        const from = process.env.EMAIL_FROM ?? "";
+        const email = /<(.+)>/.exec(from)?.[1] ?? from.trim();
+        const r = await fetch("https://api.brevo.com/v3/smtp/email", {
           method: "POST",
-          headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-          body: JSON.stringify({ from: process.env.EMAIL_FROM, to: n.email, subject: n.title, text }),
+          headers: { "api-key": process.env.BREVO_API_KEY, "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ sender: { email, name: s.senderName }, to: [{ email: n.email }], subject: n.title, textContent: text }),
         });
         status = r.ok ? "sent" : "failed";
         if (!r.ok) error = `HTTP ${r.status}`;

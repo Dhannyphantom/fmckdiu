@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { ProsePage } from "@/components/ui/Prose";
 import { getSettings } from "@/lib/settings";
 import { Button } from "@/components/ui/Button";
 import { Stagger, Item } from "@/components/motion/Reveal";
-export const metadata: Metadata = { title: "About the DIU" };
+export const metadata = pageMeta("/about", "About the Drug Information Unit", "Who we are and how the Drug Information Unit at FMC Keffi supports safe medicine use.");
 export default async function Page() {
   const s = await getSettings();
   return (

@@ -58,7 +58,7 @@ export function RegisterForm() {
       <form className="flex flex-col gap-4" onSubmit={async (e) => { e.preventDefault(); setBusy(true); try { await api("/api/auth/register", { body: f }); hardNav("/account"); } catch (x) { toast((x as Error).message, "error"); } setBusy(false); }}>
         <Field label="Full name" required value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
         <Field label="Email" type="email" required value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} />
-        <div><Field label="Password" type="password" required minLength={10} autoComplete="new-password" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} hint="At least 10 characters." />
+        <div><Field label="Password" type="password" required minLength={6} autoComplete="new-password" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} hint="At least 6 characters." />
           <div className="mt-2 flex gap-1" aria-hidden>{[0, 1, 2, 3].map((i) => <motion.span key={i} className="h-1.5 flex-1 rounded-full" animate={{ backgroundColor: i < strength ? (strength < 3 ? "var(--warn)" : "var(--ok)") : "var(--surface-2)" }} />)}</div></div>
         <Select label="I am a" value={f.designation} onChange={(e) => setF({ ...f, designation: e.target.value })} options={REQUESTER_CATEGORIES} />
         <Field label="Institution (optional)" value={f.institution} onChange={(e) => setF({ ...f, institution: e.target.value })} />
@@ -83,8 +83,8 @@ export function ForgotForm() {
 export function ResetForm({ token }: { token: string }) {
   const toast = useToast(); const [p, setP] = useState(""); const [busy, setBusy] = useState(false);
   return (
-    <Shell title="Choose a new password" sub="Use at least 10 characters.">
-      <form className="flex flex-col gap-4" onSubmit={async (e) => { e.preventDefault(); setBusy(true); try { await api("/api/auth/reset-password", { body: { token, password: p } }); toast("Password updated. Please sign in."); hardNav("/login"); } catch (x) { toast((x as Error).message, "error"); } setBusy(false); }}><Field label="New password" type="password" required minLength={10} value={p} onChange={(e) => setP(e.target.value)} /><Button loading={busy}>Update password</Button></form>
+    <Shell title="Choose a new password" sub="Use at least 6 characters.">
+      <form className="flex flex-col gap-4" onSubmit={async (e) => { e.preventDefault(); setBusy(true); try { await api("/api/auth/reset-password", { body: { token, password: p } }); toast("Password updated. Please sign in."); hardNav("/login"); } catch (x) { toast((x as Error).message, "error"); } setBusy(false); }}><Field label="New password" type="password" required minLength={6} value={p} onChange={(e) => setP(e.target.value)} /><Button loading={busy}>Update password</Button></form>
     </Shell>
   );
 }

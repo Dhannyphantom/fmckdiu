@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { ProsePage } from "@/components/ui/Prose";
-export const metadata: Metadata = { title: "Terms of use" };
+export const metadata = pageMeta("/terms", "Terms of Use", "Terms for using the FMCKDIU website and services.");
 export default function Page() {
   return (<ProsePage eyebrow="Legal" title="Terms of use" lead="DRAFT for approval by FMC Keffi before launch.">
     <h2>Using the service</h2><p>The DIU provides educational drug information. It is not an emergency service and does not replace clinical assessment.</p>

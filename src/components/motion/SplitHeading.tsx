@@ -19,7 +19,7 @@ export function SplitHeading({ text, as: Tag = "h2", className, delay = 0, onScr
         onSplit(self) {
           gsap.set(el, { opacity: 1 });
           return gsap.from(self.words, {
-            yPercent: 105, duration: 0.6, stagger: 0.028, ease: "power3.out", delay,
+            yPercent: 105, duration: 1.1, stagger: 0.07, ease: "expo.out", delay: delay + 0.3,
             scrollTrigger: onScroll ? { trigger: el, start: "top 92%", once: true } : undefined,
           });
         },

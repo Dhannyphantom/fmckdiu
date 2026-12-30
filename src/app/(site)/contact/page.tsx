@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { PageHero } from "@/components/ui/PageHero";
 import { ContactForm } from "@/components/ui/ContactForm";
 import { getSettings } from "@/lib/settings";
 import { Mail, MapPin, Phone, Clock } from "lucide-react";
-export const metadata: Metadata = { title: "Contact" };
+export const metadata = pageMeta("/contact", "Contact the Drug Information Unit", "How to reach the Drug Information Unit at Federal Medical Centre Keffi.");
 export default async function Page() {
   const s = await getSettings();
   return (<><PageHero eyebrow="Contact" title="Get in touch" lead="Service hours, location and a form for general feedback." />

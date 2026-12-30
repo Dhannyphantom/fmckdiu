@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { listPublished, cardOf } from "@/lib/content";
 import { PubShelf } from "@/components/ui/PubShelf";
 import type { Pub } from "@/components/ui/PubCards";
 
-export const metadata: Metadata = { title: "Evidence written for impact", description: "Articles, newsletters, videos and downloads from the DIU. Each shows author, reviewer and last-reviewed date." };
+export const metadata = pageMeta("/publications", "Drug Information Publications", "Articles, newsletters and resources from the pharmacists of the FMC Keffi Drug Information Unit.");
 export const dynamic = "force-dynamic";
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ type?: string }> }) {

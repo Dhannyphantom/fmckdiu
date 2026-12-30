@@ -25,6 +25,7 @@ export async function PubDetail({ slug, back }: { slug: string; back: [string, s
   const bull = p.type === "bulletin";
   return (
     <article>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "Article", headline: p.title, description: p.summary, datePublished: p.publishedAt, dateModified: p.updatedAt, author: { "@type": "Person", name: p.author }, publisher: { "@type": "Organization", name: "Drug Information Unit, Federal Medical Centre Keffi" } }).replace(/</g, "\\u003c") }} />
       <header data-nav="light" className="relative overflow-hidden border-b bg-bg-soft pb-10 pt-32 sm:pt-40">
         <div className="wrap relative z-10 max-w-4xl">
           <TLink href={back[1]} className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-primary"><ArrowLeft size={15} />{back[0]}</TLink>

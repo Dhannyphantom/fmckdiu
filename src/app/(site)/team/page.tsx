@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { db } from "@/lib/db";
 import { TeamShow } from "@/components/ui/TeamShow";
 import { px } from "@/lib/images";
-export const metadata: Metadata = { title: "Our team" };
+export const metadata = pageMeta("/team", "Our Pharmacy Team", "Meet the team behind the Drug Information Unit at FMC Keffi.");
 export const dynamic = "force-dynamic";
 const STAND_INS = ["19471013", "8657372", "19471014", "4492093", "19471015", "5934413", "19471016", "3850672"];
 export default async function Page() {

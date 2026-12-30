@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { CommunityBoard } from "@/components/ui/CommunityBoard";
 import { getUser } from "@/lib/auth";
 import { db } from "@/lib/db";
-export const metadata: Metadata = { title: "Community" };
+export const metadata = pageMeta("/community", "Pharmacy Community Discussions", "Moderated conversations on medicines, safety and pharmacy practice.");
 export const dynamic = "force-dynamic";
 export default async function Page() {
   const [rows, users, u] = await Promise.all([db.find("discussions", { status: "visible" }), db.find("users"), getUser()]);
