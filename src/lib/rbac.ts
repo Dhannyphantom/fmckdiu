@@ -5,13 +5,13 @@ export type Role = (typeof ROLES)[number];
 
 export const ROLE_LABELS: Record<Role, string> = {
   user: "Registered user",
-  coordinator: "Enquiry coordinator",
-  pharmacist: "Research pharmacist",
-  reviewer: "Reviewer / approving pharmacist",
-  editor: "Editor / content manager",
-  moderator: "Moderator",
-  admin: "DIU administrator",
-  superadmin: "Super administrator",
+  coordinator: "Dispensary coordinator",
+  pharmacist: "Drug information pharmacist",
+  reviewer: "Clinical pharmacist reviewer",
+  editor: "Publications pharmacist",
+  moderator: "Pharmacovigilance moderator",
+  admin: "Principal pharmacist",
+  superadmin: "Chief pharmacist",
 };
 
 export type Perm =

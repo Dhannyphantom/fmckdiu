@@ -46,7 +46,7 @@ export async function PubDetail({ slug, back }: { slug: string; back: [string, s
           )}
           {p.type === "infographic" && <Reveal className="mb-8"><InfographicSteps steps={p.steps ?? []} alt={p.altText || p.summary} /></Reveal>}
           {p.type === "video" && (
-            <Reveal className="mb-8">{p.videoUrl?.startsWith("https://") ? <div className="aspect-video overflow-hidden rounded-2xl"><iframe src={p.videoUrl} title={p.title} className="h-full w-full" allowFullScreen sandbox="allow-scripts allow-same-origin allow-presentation" /></div> : <Cover type="video" theme={p.coverTheme} className="aspect-video rounded-2xl" />}
+            <Reveal className="mb-8">{p.videoUrl?.startsWith("https://") ? <div className="aspect-video overflow-hidden rounded-2xl">{/\.(mp4|webm)$/i.test(p.videoUrl) ? <video src={p.videoUrl} controls className="h-full w-full" /> : <iframe src={p.videoUrl} title={p.title} className="h-full w-full" allowFullScreen sandbox="allow-scripts allow-same-origin allow-presentation" />}</div> : <Cover type="video" theme={p.coverTheme} className="aspect-video rounded-2xl" />}
               {p.transcript && <details className="card mt-3 p-4 text-sm"><summary className="cursor-pointer font-bold">Transcript</summary><p className="mt-2 whitespace-pre-wrap text-ink-2">{p.transcript}</p></details>}</Reveal>
           )}
           {p.type === "resource" && p.fileUrl && <a href={p.fileUrl} className="card mb-8 flex items-center gap-3 p-4 font-semibold text-primary"><Download size={18} />Download ({p.fileType || "file"})</a>}

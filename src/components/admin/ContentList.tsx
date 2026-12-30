@@ -32,6 +32,6 @@ function Inner() {
 }
 function TLinkSelect({ label, param, value, opts }: { label: string; param: string; value: string; opts: readonly string[] }) {
   const sp = useSearchParams();
-  return <select aria-label={label} className="input w-auto py-2" value={value} onChange={(e) => { const n = new URLSearchParams(sp.toString()); if (e.target.value) n.set(param, e.target.value); else n.delete(param); window.location.href = `/admin/content${n.size ? `?${n}` : ""}`; }}><option value="">{label}: any</option>{opts.map((o) => <option key={o}>{o}</option>)}</select>;
+  return <select aria-label={label} className="filter input w-auto py-2" value={value} onChange={(e) => { const n = new URLSearchParams(sp.toString()); if (e.target.value) n.set(param, e.target.value); else n.delete(param); window.location.href = `/admin/content${n.size ? `?${n}` : ""}`; }}><option value="">{label}: any</option>{opts.map((o) => <option key={o}>{o}</option>)}</select>;
 }
 export const ContentList = () => <Suspense><Inner /></Suspense>;

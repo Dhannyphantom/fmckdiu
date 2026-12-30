@@ -202,3 +202,17 @@ input[type="checkbox"]:checked { border-color: var(--primary); background: radia
 .admin tbody tr:hover { background: var(--primary-tint); }
 @keyframes adm-in { from { opacity: 0; transform: translateY(14px); } }
 @media (prefers-reduced-motion: reduce) { .admin .card, .admin tbody tr { animation: none; } }
+
+/* formatted publication text (preview and public page) */
+.prose-diu p { white-space: pre-line; margin-block: .8em; }
+.prose-diu h1 { font-size: 1.8em; } .prose-diu h2 { font-size: 1.5em; } .prose-diu h3 { font-size: 1.25em; }
+.prose-diu :is(h1, h2, h3, h4) { font-weight: 800; margin: 1.2em 0 .4em; }
+.prose-diu ul { list-style: disc; padding-left: 1.4em; } .prose-diu ol { list-style: decimal; padding-left: 1.4em; }
+.prose-diu strong { font-weight: 700; } .prose-diu em { font-style: italic; }
+.prose-diu a { text-decoration: underline; color: var(--primary-text); }
+.prose-diu blockquote { border-left: 4px solid #f5b931; padding-left: 1em; margin-block: 1em; }
+.prose-diu table { display: block; overflow-x: auto; border-collapse: collapse; } .prose-diu :is(th, td) { border: 1px solid var(--line); padding: .4em .8em; }
+.admin:not(.show-filters) .filter { display: none; }
+.admin tbody tr, .admin main li:has(a) { cursor: pointer; }
+.rich { min-height: 60vh; padding: 1.25rem 1.5rem; outline: none; }
+.rich > :first-child { margin-top: 0; }

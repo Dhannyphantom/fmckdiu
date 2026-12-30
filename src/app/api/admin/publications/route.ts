@@ -37,8 +37,9 @@ export const GET = route({ perm: "content:write" }, async ({ req }) => {
 
 export const POST = route({ perm: "content:write" }, async ({ req, user }) => {
   const d = await body(req, pubSchema);
-  const slug = d.slug || slugify(d.title);
-  if (await db.findOne("publications", { slug })) return fail("That slug is already used", 409);
+  const base = d.slug || slugify(d.title) || "publication";
+  let slug = base;
+  for (let n = 2; await db.findOne("publications", { slug }); n++) slug = `${base}-${n}`;
   const p = await db.insert("publications", {
     ...d, title: clean(d.title), slug, author: user.name, authorId: user.id, status: "draft", version: 1, views: 0, tags: d.tags.map(clean),
     history: [{ at: new Date().toISOString(), action: "created", by: user.name }], versions: [],

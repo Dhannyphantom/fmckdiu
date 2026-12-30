@@ -28,7 +28,7 @@ export function EnquiryList() {
       <div className="mb-4 flex flex-wrap gap-2">
         <input className="input max-w-xs py-2" placeholder="Search reference, drug, requester" aria-label="Search" value={q} onChange={(e) => setQ(e.target.value)} />
         {[["Status", status, setStatus, STATUSES as readonly string[]], ["Urgency", urg, setUrg, URGENCY.map((u) => u.value) as string[]], ["Category", cat, setCat, REQUESTER_CATEGORIES as readonly string[]]].map(([l, v, set, opts]) => (
-          <select key={l as string} aria-label={l as string} className="input w-auto py-2" value={v as string} onChange={(e) => (set as (x: string) => void)(e.target.value)}><option value="">{l as string}: any</option>{(opts as string[]).map((o) => <option key={o}>{o}</option>)}</select>))}
+          <select key={l as string} aria-label={l as string} className="filter input w-auto py-2" value={v as string} onChange={(e) => (set as (x: string) => void)(e.target.value)}><option value="">{l as string}: any</option>{(opts as string[]).map((o) => <option key={o}>{o}</option>)}</select>))}
       </div>
       {error ? <Err msg={error} /> : loading ? <Loading /> : (
         <Table head={["Reference", "Drug / question", "Requester", "Urgency", "Status", "Assigned", "Received"]} empty={rows.length ? undefined : "No enquiries in this view."}>
