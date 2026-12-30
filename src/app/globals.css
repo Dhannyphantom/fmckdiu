@@ -216,3 +216,9 @@ input[type="checkbox"]:checked { border-color: var(--primary); background: radia
 .admin tbody tr, .admin main li:has(a) { cursor: pointer; }
 .rich { min-height: 60vh; padding: 1.25rem 1.5rem; outline: none; }
 .rich > :first-child { margin-top: 0; }
+/* responsive guards */
+@layer base { .grid > * { min-width: 0; } }
+.input { min-width: 0; max-width: 100%; }
+main { overflow-x: clip; }
+h1, h2, h3, p, b { overflow-wrap: break-word; }
+#todays-dose { scroll-margin-top: 4.5rem; padding-block: 1.5rem; }

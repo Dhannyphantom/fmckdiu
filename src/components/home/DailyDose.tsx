@@ -30,7 +30,7 @@ export function DailyDose({ day, set, signedIn }: { day: string; set: { claim: s
       <div className="wrap grid items-stretch gap-6 lg:grid-cols-[1.4fr_1fr]">
         <div className="flex min-w-0 flex-col">
           <DoseArcade day={day} set={set} />
-          <div className="mt-8 flex flex-wrap gap-2">
+          <div className="mt-6 flex flex-wrap gap-2">
             {REACTIONS.map((e, i) => { const Icon = ICONS[i]; return (
               <motion.button key={e} whileTap={{ scale: 1.35, rotate: -8 }} disabled={!v} onClick={() => send({ emoji: e })} aria-label={`React: ${e}`} aria-pressed={s?.mine === e} className={`flex items-center gap-2 rounded-full border px-4 py-2 ${s?.mine === e ? "border-primary bg-primary-tint" : "bg-surface"}`}>
                 <Icon size={18} className={s?.mine === e ? "fill-current text-primary" : ""} /> <span className="text-sm font-semibold">{s?.counts[i] ?? 0}</span>
